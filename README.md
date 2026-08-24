@@ -4,7 +4,7 @@ A RESTful API built with Java and Spring Boot that allows users to track their d
 and nutritional intake. Users can register, login, and manage their own meal data securely through
 JWT authentication.
 
-Built for personal use and to practice enterprise Java backend development skills including
+Built originally to help a family member track meals more easily and to practice enterprise Java backend development skills including
 layered architecture, Spring Security, database relationships, input validation, and unit testing.
 
 ## Tech Stack
@@ -17,6 +17,8 @@ layered architecture, Spring Security, database relationships, input validation,
 * BCrypt password hashing
 * Full CRUD REST API for Meal and User entities
 * User-Meal relationships with JPA
+* Resource ownership authorization (users can only access their own data)
+* Pagination support for meal listings
 * Input validation
 * Unit testing with JUnit 5 and Mockito
 * Layered architecture (Controller → Service → Repository)
@@ -40,7 +42,7 @@ psql -U postgres
 CREATE DATABASE nutrition_db;
 ```
 
-3. Create a new '.env' file in the root of the project and enter correct information
+3. Create a new `.env` file in the root of the project and enter correct information
 ```
 DB_URL=jdbc:postgresql://localhost:5432/nutrition_db
 DB_USERNAME=yourusername
@@ -68,8 +70,8 @@ The API will be available at `http://localhost:8080`
 mvn test
 ```
 Or run the test classes directly from your IDE:
-* 'MealServiceTest'
-* `UserServiceTest'
+* `MealServiceTest`
+* `UserServiceTest`
 
 ### API Documentation
 This project uses Swagger UI for interactive API documentation.
@@ -80,10 +82,10 @@ To view the documentation, open the following link after running the application
 All endpoints can be tested directly from the Swagger UI. Protected endpoints require a JWT token.
 
 To obtain a JWT token:
-1. Register or login under 'auth-controller'
+1. Register or login under `auth-controller`
 2. Fill in the request body with appropriate information
 3. Execute to generate a token
-4. Click 'Authorize' near the top of the page and paste the token into the field
+4. Click `Authorize` near the top of the page and paste the token into the field
 
 ## Acknowledgements
 * [Spring Boot Documentation](https://spring.io/projects/spring-boot)
