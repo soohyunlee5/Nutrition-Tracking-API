@@ -7,10 +7,13 @@ import com.soohyun.nutrition_api.service.MealService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -25,14 +28,20 @@ public class MealController {
     }
 
     @GetMapping
-    List<Meal> all() {
-        return mealService.getAllMeals();
+    Page<Meal> all(@AuthenticationPrincipal User currentUser, Pageable pageable) {
+        return mealService.getAllMeals(currentUser, pageable);
     }
 
     @GetMapping("/{id}")
-    Meal one(@PathVariable UUID id) {
-        return mealService.getMealById(id)
+    Meal one(@PathVariable UUID id, @AuthenticationPrincipal User currentUser) {
+        Meal existingMeal = mealService.getMealById(id)
                 .orElseThrow(() -> new MealNotFoundException(id));
+
+        if (!existingMeal.getUser().getId().equals(currentUser.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not authorized to perform this action");
+        }
+
+        return existingMeal;
     }
 
     @PostMapping
@@ -42,12 +51,26 @@ public class MealController {
     }
 
     @PatchMapping("/{id}")
-    Meal updateMeal(@PathVariable UUID id, @Valid @RequestBody Meal updatedMeal) {
+    Meal updateMeal(@PathVariable UUID id, @Valid @RequestBody Meal updatedMeal, @AuthenticationPrincipal User currentUser) {
+        Meal existingMeal = mealService.getMealById(id).
+                orElseThrow(() -> new MealNotFoundException(id));
+
+        if (!existingMeal.getUser().getId().equals(currentUser.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not authorized to perform this action");
+        }
+
         return mealService.updateMeal(id, updatedMeal);
     }
 
     @DeleteMapping("/{id}")
-    void deleteMeal(@PathVariable UUID id) {
+    void deleteMeal(@PathVariable UUID id, @AuthenticationPrincipal User currentUser) {
+        Meal existingMeal = mealService.getMealById(id)
+                .orElseThrow(() -> new MealNotFoundException(id));
+
+        if (!existingMeal.getUser().getId().equals(currentUser.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not authorized to perform this action");
+        }
+
         mealService.deleteMeal(id);
     }
 }
