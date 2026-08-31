@@ -14,7 +14,7 @@ import java.util.UUID;
 )
 public class Meal {
     @Id
-    @GeneratedValue(strategy= GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @NotBlank(message = "Meal name cannot be empty")
     private String name;

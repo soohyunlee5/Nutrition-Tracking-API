@@ -3,6 +3,7 @@ package com.soohyun.nutrition_api.service;
 import com.soohyun.nutrition_api.exception.UserNotFoundException;
 import com.soohyun.nutrition_api.model.User;
 import com.soohyun.nutrition_api.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -56,6 +57,7 @@ public class UserService implements UserDetailsService {
         return userRepository.save(existingUser);
     }
 
+    @Transactional
     public void deleteUser(UUID id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() ->
