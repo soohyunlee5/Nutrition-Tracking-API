@@ -1,5 +1,6 @@
 package com.soohyun.nutrition_api.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -15,11 +16,13 @@ import java.util.UUID;
 public class Meal {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private UUID id;
     @NotBlank(message = "Meal name cannot be empty")
     private String name;
+    @NotNull(message = "Calories cannot be empty")
     @Min(value = 0, message = "Calories cannot be negative")
-    private int calories;
+    private Integer calories;
     @NotNull(message = "Date cannot be empty")
     private LocalDate date;
     @ManyToOne(optional = true)
@@ -28,7 +31,7 @@ public class Meal {
 
     protected Meal() {}
 
-    public Meal(String name, int calories, LocalDate date) {
+    public Meal(String name, Integer calories, LocalDate date) {
         this.name = name;
         this.calories = calories;
         this.date = date;
@@ -50,7 +53,7 @@ public class Meal {
         return name;
     }
 
-    public int getCalories() {
+    public Integer getCalories() {
         return calories;
     }
 
@@ -70,7 +73,7 @@ public class Meal {
         this.name = name;
     }
 
-    public void setCalories(int calories) {
+    public void setCalories(Integer calories) {
         this.calories = calories;
     }
 

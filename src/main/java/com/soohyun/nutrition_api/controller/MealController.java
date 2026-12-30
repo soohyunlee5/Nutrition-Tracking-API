@@ -51,7 +51,7 @@ public class MealController {
     }
 
     @PatchMapping("/{id}")
-    Meal updateMeal(@PathVariable UUID id, @Valid @RequestBody Meal updatedMeal, @AuthenticationPrincipal User currentUser) {
+    Meal updateMeal(@PathVariable UUID id, @RequestBody Meal updatedMeal, @AuthenticationPrincipal User currentUser) {
         Meal existingMeal = mealService.getMealById(id).
                 orElseThrow(() -> new MealNotFoundException(id));
 
